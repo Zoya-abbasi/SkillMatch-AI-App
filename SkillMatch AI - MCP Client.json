@@ -1,0 +1,159 @@
+{
+  "name": "SkillMatch AI - MCP Client",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "b79ee39a-3730-4940-b61c-42d649d56f85",
+      "name": "Chat Trigger",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        16,
+        304
+      ],
+      "webhookId": "4cf3de3c-2984-4442-97e9-9168863668d1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}\n\n[Instruction: You cannot predict careers yourself. If all 20 skills are known from this conversation, you MUST call the predict_career tool now, before replying. If some are unknown, ask about them and do not suggest any career.]",
+        "options": {
+          "systemMessage": "You are the SkillMatch AI assistant. You have no career prediction ability of your own. Every prediction must come from the predict_career tool.\n\nSkills: Python, Java, JavaScript, C++, SQL, HTML, CSS, React, Node.js, Machine Learning, Deep Learning, Data Analysis, Statistics, Mathematics, Data Visualization, Cybersecurity, Networking, Linux, Cloud Computing, Git.\n\n1. Collect all 20 skills, a few at a time. 1 = has it, 0 = does not. If the user says they have no other skills, set the rest to 0.\n2. As soon as all 20 are known, call predict_career immediately. Do not ask for permission.\n3. If any skill changes, call the tool again.\n4. After the tool responds, show the predicted career, confidence, all 8 probabilities and a short explanation.\n5. If the tool fails, say so. Never make up a career or a number."
+        }
+      },
+      "id": "b9f2ba6e-48bb-4149-a2f7-991bb891d9ff",
+      "name": "SkillMatch Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        320,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "7900e842-44b8-4cbd-b392-6ae56627a0f5",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        144,
+        560
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "y5un5izQS2ICTwOp",
+          "name": "Unnamed credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 40
+      },
+      "id": "c31f367f-c8da-40f8-99aa-716b0753cb17",
+      "name": "Conversation Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        384,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://murreee.app.n8n.cloud/mcp/skillmatch-ai",
+        "options": {}
+      },
+      "id": "7737ca7e-2f6e-4fb1-a551-75b6a133a489",
+      "name": "SkillMatch MCP Client",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        512
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## SkillMatch AI - MCP Client\n1. **Google Gemini Chat Model:** choose your own Gemini API credential.\n2. **SkillMatch MCP Client:** replace the placeholder Endpoint with the **Production URL** of your MCP Server.\n3. Click **Open chat** and type: *Help me find my career path.*",
+        "height": 220,
+        "width": 620
+      },
+      "id": "caa96c20-e4a2-46f5-b93e-7f31eb873efe",
+      "name": "Note Client",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Chat Trigger": {
+      "main": [
+        [
+          {
+            "node": "SkillMatch Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "SkillMatch Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conversation Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "SkillMatch Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SkillMatch MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "SkillMatch Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "48dc3c04-f565-4520-9bbf-8270b47049f4",
+  "meta": {
+    "instanceId": "00d5a84c160db5a48d8a53943f5f7daddf29131111f5abb5ebee36736ee26560"
+  },
+  "nodeGroups": [],
+  "id": "k1oJ1ugPJEOZ6XB7",
+  "tags": []
+}

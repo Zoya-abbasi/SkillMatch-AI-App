@@ -1,0 +1,542 @@
+{
+  "name": "SkillMatch AI - MCP Server",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "skillmatch-ai"
+      },
+      "id": "21ba4ced-863b-4540-89e3-29312fc6e906",
+      "name": "SkillMatch MCP Server",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        16,
+        304
+      ],
+      "webhookId": "506ebeb2-aae0-4de9-96f4-f0f2c0d21632"
+    },
+    {
+      "parameters": {
+        "description": "Analyzes a user's 20 technical skills and predicts the most suitable career path using the SkillMatch AI machine learning model.",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "python": "={{ $fromAI('python', 'Python skill. Required integer: 1 if the user has it, 0 if not. No other value.', 'number') }}",
+            "java": "={{ $fromAI('java', 'Java skill. Required integer: 1 if the user has it, 0 if not. No other value.', 'number') }}",
+            "javascript": "={{ $fromAI('javascript', 'JavaScript skill. Required integer: 1 if the user has it, 0 if not. No other value.', 'number') }}",
+            "cpp": "={{ $fromAI('cpp', 'C++ skill. Required integer: 1 if the user has it, 0 if not. No other value.', 'number') }}",
+            "sql": "={{ $fromAI('sql', 'SQL skill. Required integer: 1 if the user has it, 0 if not. No other value.', 'number') }}",
+            "html": "={{ $fromAI('html', 'HTML skill. Required integer: 1 if the user has it, 0 if not. No other value.', 'number') }}",
+            "css": "={{ $fromAI('css', 'CSS skill. Required integer: 1 if the user has it, 0 if not. No other value.', 'number') }}",
+            "react": "={{ $fromAI('react', 'React skill. Required integer: 1 if the user has it, 0 if not. No other value.', 'number') }}",
+            "nodejs": "={{ $fromAI('nodejs', 'Node.js skill. Required integer: 1 if the user has it, 0 if not. No other value.', 'number') }}",
+            "machine_learning": "={{ $fromAI('machine_learning', 'Machine Learning skill. Required integer: 1 if the user has it, 0 if not. No other value.', 'number') }}",
+            "deep_learning": "={{ $fromAI('deep_learning', 'Deep Learning skill. Required integer: 1 if the user has it, 0 if not. No other value.', 'number') }}",
+            "data_analysis": "={{ $fromAI('data_analysis', 'Data Analysis skill. Required integer: 1 if the user has it, 0 if not. No other value.', 'number') }}",
+            "statistics": "={{ $fromAI('statistics', 'Statistics skill. Required integer: 1 if the user has it, 0 if not. No other value.', 'number') }}",
+            "mathematics": "={{ $fromAI('mathematics', 'Mathematics skill. Required integer: 1 if the user has it, 0 if not. No other value.', 'number') }}",
+            "data_visualization": "={{ $fromAI('data_visualization', 'Data Visualization skill. Required integer: 1 if the user has it, 0 if not. No other value.', 'number') }}",
+            "cybersecurity": "={{ $fromAI('cybersecurity', 'Cybersecurity skill. Required integer: 1 if the user has it, 0 if not. No other value.', 'number') }}",
+            "networking": "={{ $fromAI('networking', 'Networking skill. Required integer: 1 if the user has it, 0 if not. No other value.', 'number') }}",
+            "linux": "={{ $fromAI('linux', 'Linux skill. Required integer: 1 if the user has it, 0 if not. No other value.', 'number') }}",
+            "cloud_computing": "={{ $fromAI('cloud_computing', 'Cloud Computing skill. Required integer: 1 if the user has it, 0 if not. No other value.', 'number') }}",
+            "git": "={{ $fromAI('git', 'Git skill. Required integer: 1 if the user has it, 0 if not. No other value.', 'number') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "python",
+              "displayName": "python",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "java",
+              "displayName": "java",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "javascript",
+              "displayName": "javascript",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "cpp",
+              "displayName": "cpp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "sql",
+              "displayName": "sql",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "html",
+              "displayName": "html",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "css",
+              "displayName": "css",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "react",
+              "displayName": "react",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "nodejs",
+              "displayName": "nodejs",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "machine_learning",
+              "displayName": "machine_learning",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "deep_learning",
+              "displayName": "deep_learning",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "data_analysis",
+              "displayName": "data_analysis",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "statistics",
+              "displayName": "statistics",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "mathematics",
+              "displayName": "mathematics",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "data_visualization",
+              "displayName": "data_visualization",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "cybersecurity",
+              "displayName": "cybersecurity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "networking",
+              "displayName": "networking",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "linux",
+              "displayName": "linux",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "cloud_computing",
+              "displayName": "cloud_computing",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "git",
+              "displayName": "git",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "id": "afaab179-d28d-4eec-b1d7-25bd9551ac5a",
+      "name": "predict_career",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        608,
+        448
+      ]
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "python",
+              "type": "number"
+            },
+            {
+              "name": "java",
+              "type": "number"
+            },
+            {
+              "name": "javascript",
+              "type": "number"
+            },
+            {
+              "name": "cpp",
+              "type": "number"
+            },
+            {
+              "name": "sql",
+              "type": "number"
+            },
+            {
+              "name": "html",
+              "type": "number"
+            },
+            {
+              "name": "css",
+              "type": "number"
+            },
+            {
+              "name": "react",
+              "type": "number"
+            },
+            {
+              "name": "nodejs",
+              "type": "number"
+            },
+            {
+              "name": "machine_learning",
+              "type": "number"
+            },
+            {
+              "name": "deep_learning",
+              "type": "number"
+            },
+            {
+              "name": "data_analysis",
+              "type": "number"
+            },
+            {
+              "name": "statistics",
+              "type": "number"
+            },
+            {
+              "name": "mathematics",
+              "type": "number"
+            },
+            {
+              "name": "data_visualization",
+              "type": "number"
+            },
+            {
+              "name": "cybersecurity",
+              "type": "number"
+            },
+            {
+              "name": "networking",
+              "type": "number"
+            },
+            {
+              "name": "linux",
+              "type": "number"
+            },
+            {
+              "name": "cloud_computing",
+              "type": "number"
+            },
+            {
+              "name": "git",
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "id": "4e9b50ae-6a83-4def-a6e5-d2bbcda2262f",
+      "name": "Tool Input",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        16,
+        816
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Check all 20 skills and convert to the exact field names used by FastAPI\nconst FIELDS = {\n  \"python\": \"Python\",\n  \"java\": \"Java\",\n  \"javascript\": \"JavaScript\",\n  \"cpp\": \"C++\",\n  \"sql\": \"SQL\",\n  \"html\": \"HTML\",\n  \"css\": \"CSS\",\n  \"react\": \"React\",\n  \"nodejs\": \"Node.js\",\n  \"machine_learning\": \"Machine Learning\",\n  \"deep_learning\": \"Deep Learning\",\n  \"data_analysis\": \"Data Analysis\",\n  \"statistics\": \"Statistics\",\n  \"mathematics\": \"Mathematics\",\n  \"data_visualization\": \"Data Visualization\",\n  \"cybersecurity\": \"Cybersecurity\",\n  \"networking\": \"Networking\",\n  \"linux\": \"Linux\",\n  \"cloud_computing\": \"Cloud Computing\",\n  \"git\": \"Git\"\n};\n\nconst input = $input.first().json;\nconst body = {};\nconst errors = [];\n\nfor (const [key, apiName] of Object.entries(FIELDS)) {\n  const value = input[key];\n  if (value === 0 || value === 1) {\n    body[apiName] = value;\n  } else {\n    errors.push(`${apiName}: expected 0 or 1, got ${JSON.stringify(value) ?? 'nothing'}`);\n  }\n}\n\nreturn [{ json: { valid: errors.length === 0, body, errors } }];\n"
+      },
+      "id": "612d84f8-f7be-48b9-8c86-f07dda4673e2",
+      "name": "Validate Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        256,
+        816
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a73db720-77de-5cd5-a1f0-0df3fa12c868",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "98995757-6351-4850-bdad-b868c681d2d9",
+      "name": "Is Input Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        496,
+        816
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://climb-developmental-numerous-bag.trycloudflare.com/predict",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "2a78810f-ecd9-42b9-a8e3-0feaba862f58",
+      "name": "Call FastAPI Predict",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        768,
+        720
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nconst error = data.error ?? data;\nconst details = typeof error === 'string' ? error : (error.message ?? JSON.stringify(error));\n\nreturn [{ json: {\n  success: false,\n  error_type: 'api_error',\n  message: 'No prediction was made. The SkillMatch AI API could not be reached or returned an error. Check that Colab, FastAPI and the Cloudflare tunnel are running.',\n  details\n} }];\n"
+      },
+      "id": "1772ff46-7317-42fe-ac36-52a6adb268f8",
+      "name": "API Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1024,
+        816
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: {\n  success: false,\n  error_type: 'invalid_input',\n  message: 'No prediction was made. Each of the 20 skills must be 0 or 1.',\n  details: $input.first().json.errors\n} }];\n"
+      },
+      "id": "9fc70a50-3ac0-4ef3-ab1e-953557c7e005",
+      "name": "Invalid Input Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        768,
+        960
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## SkillMatch AI - MCP Server\n**Top:** the MCP endpoint and its `predict_career` tool.\n**Bottom:** what the tool runs: validate → POST to FastAPI → return the response.\n\n**When your Cloudflare URL changes**, edit the URL in **Call FastAPI Predict**, then publish again.\n\nPublish this workflow, then copy the **Production URL** from the MCP Server node.",
+        "height": 240,
+        "width": 620
+      },
+      "id": "bc3a9a66-b820-433a-b821-0aecd50c6ca7",
+      "name": "Note Server",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "predict_career": {
+      "ai_tool": [
+        [
+          {
+            "node": "SkillMatch MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tool Input": {
+      "main": [
+        [
+          {
+            "node": "Validate Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Input": {
+      "main": [
+        [
+          {
+            "node": "Is Input Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Input Valid?": {
+      "main": [
+        [
+          {
+            "node": "Call FastAPI Predict",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Invalid Input Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call FastAPI Predict": {
+      "main": [
+        [],
+        [
+          {
+            "node": "API Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "2e37113e-0913-43aa-990e-7721040d61ff",
+  "meta": {
+    "instanceId": "00d5a84c160db5a48d8a53943f5f7daddf29131111f5abb5ebee36736ee26560"
+  },
+  "nodeGroups": [],
+  "id": "SzDZKlpZdWPRB7Ma",
+  "tags": []
+}
