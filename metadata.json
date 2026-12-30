@@ -1,0 +1,6 @@
+{
+  "name": "SkillMatch AI",
+  "description": "Discover the tech career your skills point to using machine learning predictions, interactive skill selection, probability breakdowns, and skill gap guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
